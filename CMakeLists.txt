@@ -201,10 +201,12 @@ elseif ("${CMAKE_BUILD_TYPE}" STREQUAL "Release")
 	set(JOLT_IDL_FILE ${JOLT_IDL_FILE} ${CMAKE_CURRENT_SOURCE_DIR}/JoltJS-DebugRenderer.idl )
 	set(EMCC_GLUE_ARGS
 		${EMCC_GLUE_ARGS}
+		-O3
 		-DJPH_DEBUG_RENDERER -DJPH_PROFILE_ENABLED)
 elseif ("${CMAKE_BUILD_TYPE}" STREQUAL "Distribution")
 	set(EMCC_GLUE_ARGS
-		${EMCC_GLUE_ARGS})
+		${EMCC_GLUE_ARGS}
+		-O3)
 else()
 	message("Unknown CMAKE_BUILD_TYPE: ${CMAKE_BUILD_TYPE}")
 endif()
